@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delivery Savings Calculator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar" aria-label="Top navigation">
+        <a class="brand" href="./index.html" aria-label="Choice Savings">
+          <span class="brand-mark">C</span>
+          <span>Choice Savings</span>
+        </a>
+        <nav class="market-nav" aria-label="Markets">
+          <span>PL</span>
+          <span>CZ</span>
+          <span>SK</span>
+          <span>UA</span>
+          <span>RO</span>
+        </nav>
+      </header>
+
+      <section class="calculator" aria-label="Savings calculator">
+        <div class="intro">
+          <p class="eyebrow">Delivery & Takeaway</p>
+          <h1>How much does your restaurant lose on commissions?</h1>
+          <p>
+            A quick estimate of annual turnover and the amount you could keep
+            by moving guests to your own delivery channel.
+          </p>
+        </div>
+
+        <div class="workspace">
+          <form class="panel inputs" id="calculator-form">
+            <label class="field">
+              <span>Country and currency</span>
+              <select id="market">
+                <option value="PLN" selected>Poland, zł</option>
+                <option value="RON">Romania, lei</option>
+                <option value="EUR">Baltic countries, €</option>
+                <option value="HUF">Hungary, Ft</option>
+                <option value="CZK">Czech Republic, Kč</option>
+                <option value="UAH">Ukraine, ₴</option>
+                <option value="EUR">Slovakia, €</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Orders per month</span>
+              <input
+                id="orders"
+                type="number"
+                min="0"
+                step="1"
+                value="350"
+                inputmode="numeric"
+              />
+            </label>
+
+            <label class="field">
+              <span>Average order value</span>
+              <div class="input-affix">
+                <input
+                  id="average-order"
+                  type="number"
+                  min="0"
+                  step="10"
+                  value="120"
+                  inputmode="decimal"
+                />
+                <span id="currency-affix">zł</span>
+              </div>
+            </label>
+
+            <label class="field">
+              <span>Marketplace commission</span>
+              <div class="input-affix">
+                <input
+                  id="commission"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value="18"
+                  inputmode="decimal"
+                />
+                <span>%</span>
+              </div>
+            </label>
+
+            <button type="button" class="cta">Show savings</button>
+          </form>
+
+          <aside class="results" aria-live="polite">
+            <div class="result-kicker">
+              <span>Zero commission Choice</span>
+            </div>
+
+            <article class="result-card primary">
+              <span>Annual turnover</span>
+              <strong id="annual-turnover">0 zł</strong>
+            </article>
+
+            <article class="result-card accent">
+              <span>Potential annual savings</span>
+              <strong id="annual-savings">0 zł</strong>
+            </article>
+
+            <p class="formula" id="formula-text"></p>
+
+            <div class="mini-stats" aria-label="Additional metrics">
+              <div>
+                <strong>12 mo.</strong>
+                <span>calculation period</span>
+              </div>
+              <div>
+                <strong>0%</strong>
+                <span>commission in your own channel</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
